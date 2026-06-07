@@ -1,0 +1,21 @@
+export const guardBlade = {
+  type: "guard",
+  label: "护刃",
+  shortLabel: "护盾",
+  description: "抵消一击",
+  color: "#8fd4ff",
+  damage: 5,
+  knockback: 72,
+  deflect: 0.08,
+  recoil: 10,
+  cooldown: 0.72,
+  duration: [8.5, 11.5],
+  weight: 0.36,
+  visual: {
+    shape: "guard",
+    legendLabel: "护盾",
+    legendNote: "减伤防护",
+    neutralColor: "#8c949d",
+    orbitScale: 1,
+  },
+};

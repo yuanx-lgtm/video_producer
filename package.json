@@ -1,0 +1,28 @@
+{
+  "name": "video-producer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "daily:ideas": "node scripts/daily/daily-ideas.mjs",
+    "daily:report": "node scripts/daily/daily-report.mjs",
+    "daily:run": "node scripts/daily/daily-run.mjs",
+    "demo:run-approved": "node scripts/demo/demo-run-approved.mjs",
+    "game:test": "node scripts/game/test-game.mjs",
+    "videos:record": "node scripts/videos/videos-record.mjs",
+    "videos:capture": "node scripts/videos/videos-capture.mjs",
+    "videos:record-and-capture": "node scripts/videos/videos-record-and-capture.mjs",
+    "videos:refresh-descriptions": "node scripts/videos/videos-refresh-descriptions.mjs",
+    "llm:ideas": "node scripts/agents/llm-idea-agent.mjs",
+    "llm:game-rule": "node scripts/agents/llm-game-rule-agent.mjs",
+    "llm:coding": "node scripts/agents/llm-coding-agent.mjs",
+    "llm:testing": "node scripts/agents/llm-testing-agent.mjs",
+    "feedback:run": "node scripts/feedback/feedback-run.mjs",
+    "feedback:fix": "node scripts/feedback/feedback-fix-run.mjs",
+    "scheduler": "node scripts/scheduler/local-scheduler.mjs",
+    "dashboard": "node scripts/dashboard/server.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.40.1"
+  }
+}

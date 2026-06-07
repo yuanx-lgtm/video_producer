@@ -1,0 +1,21 @@
+export const heavyBlade = {
+  type: "heavy",
+  label: "重刃",
+  shortLabel: "重击",
+  description: "叠加击退",
+  color: "#f94f56",
+  damage: 16,
+  knockback: 230,
+  deflect: 0.05,
+  recoil: 26,
+  cooldown: 0.86,
+  duration: [6.5, 9.2],
+  weight: 0.28,
+  visual: {
+    shape: "heavy",
+    legendLabel: "重击",
+    legendNote: "高伤击退",
+    neutralColor: "#8c949d",
+    orbitScale: 1.04,
+  },
+};

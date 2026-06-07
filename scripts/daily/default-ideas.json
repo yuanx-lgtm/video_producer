@@ -1,0 +1,106 @@
+{
+  "baseRules": [
+    {
+      "id": "ball-duel-arena",
+      "ideaType": "battle",
+      "title": "双球竞技场",
+      "coreRule": "两个小球在封闭场地中争夺能量点，吃到能量后体积和冲击力提升。",
+      "endCondition": "60-90 秒后能量值更高的小球获胜；如果一方领先达到阈值，提前触发胜利爆发动画。",
+      "reusableComponents": ["ball", "arena", "collision-score", "energy-pickup"]
+    },
+    {
+      "id": "magnetic-marble-path",
+      "ideaType": "relaxation",
+      "title": "磁力弹珠路径",
+      "coreRule": "小球沿预设路径前进，随机磁场会改变速度和方向。",
+      "endCondition": "小球到达终点检查点后结束；如果超时未到达，镜头聚焦当前位置并触发时间耗尽收尾。",
+      "reusableComponents": ["ball", "path", "force-field", "checkpoint"]
+    },
+    {
+      "id": "gravity-clear-board",
+      "ideaType": "relaxation",
+      "title": "重力清屏器",
+      "coreRule": "可移动引力源把散落物体吸入出口，目标是在固定时间内清空画面。",
+      "endCondition": "场上剩余物体低于阈值时结束；若 90 秒仍未清空，则按剩余数量结算并触发残留物吸入动画。",
+      "reusableComponents": ["gravity-well", "particles", "clear-condition", "board"]
+    },
+    {
+      "id": "elastic-pinball-duel",
+      "ideaType": "battle",
+      "title": "弹性弹球对撞",
+      "coreRule": "不同材质的小球在弹性机关中持续碰撞，触发连锁得分。",
+      "endCondition": "达到目标连击分数或录制时间结束时结算，最高分材质球获得胜利高亮。",
+      "reusableComponents": ["ball", "bumper", "material-profile", "combo-counter"]
+    },
+    {
+      "id": "color-sort-maze",
+      "ideaType": "relaxation",
+      "title": "颜色分拣迷宫",
+      "coreRule": "不同颜色的小球穿过随机开合的通道，最终落入对应容器。",
+      "endCondition": "所有球进入容器后结束；如果超时，则按正确归位比例播放结算动画。",
+      "reusableComponents": ["maze", "gate", "container", "color-rule"]
+    },
+    {
+      "id": "rolling-snowball-arena",
+      "ideaType": "relaxation",
+      "title": "滚雪球吞噬场",
+      "coreRule": "小球不断吞噬小颗粒变大，但变大后更难穿过窄门。",
+      "endCondition": "雪球穿过终点门或达到目标体积后结束；若卡住超时，则触发挤压破门收尾。",
+      "reusableComponents": ["ball", "growth", "particle-field", "gate"]
+    },
+    {
+      "id": "slicer-soft-stack",
+      "ideaType": "relaxation",
+      "title": "软体堆叠切割",
+      "coreRule": "刀片按节奏切开堆叠软体，碎块下落并触发清屏反馈。",
+      "endCondition": "堆叠物被切到目标高度以下时结束；若超时，则最后一次大切割作为收尾。",
+      "reusableComponents": ["slicer", "soft-body-lite", "stack", "falling-debris"]
+    },
+    {
+      "id": "trait-crown-clash",
+      "ideaType": "battle",
+      "title": "特质夺冠乱斗",
+      "coreRule": "多个小球带着随机特质进入圆形擂台，抢夺中心皇冠并用碰撞把对手顶出得分圈。",
+      "endCondition": "90 秒后持冠时间最长的小球获胜；如果某个小球连续持冠 20 秒，提前触发冠军礼花。",
+      "reusableComponents": ["ball", "arena", "trait-profile", "king-zone", "score-timer"]
+    },
+    {
+      "id": "totem-buff-ring",
+      "ideaType": "battle",
+      "title": "图腾增益环",
+      "coreRule": "两个阵营小球围绕随机图腾争抢增益，获得速度、质量或反弹强化后撞开对手。",
+      "endCondition": "一方占领图腾次数达到目标后结束；若超时，则按占领次数和剩余生命结算。",
+      "reusableComponents": ["ball", "arena", "buff-totem", "team-score", "collision-health"]
+    }
+  ],
+  "visualHooks": [
+    "连续碰撞、突然加速和体积变化让画面一直有反馈。",
+    "路径、力场和随机障碍让每次运动轨迹都不同。",
+    "清空画面时有明显的吸入、爆裂和粒子收尾。",
+    "材质差异带来弹性、摩擦和重量的可见对比。",
+    "颜色归位和容器填满提供清晰的完成感。"
+  ],
+  "satisfyingPoints": [
+    "连锁反应密集，适合循环观看。",
+    "规则简单，观众能在 3 秒内理解目标。",
+    "每 5-8 秒都有一次明显视觉高潮。",
+    "失败和翻盘都可视化，适合 1-2 分钟叙事。",
+    "参数变化空间大，容易批量生成 10 个变体。"
+  ],
+  "risks": [
+    "物体数量过多时可能影响录制帧率。",
+    "随机力过强会导致画面混乱，需要限制参数范围。",
+    "如果反馈节奏太慢，1 分钟视频会显得空。",
+    "需要确保同 seed 下模拟足够稳定。",
+    "视觉差异需要靠配色和地图结构进一步拉开。"
+  ],
+  "difficulties": ["low", "medium", "medium", "high"],
+  "tokenCosts": ["low", "medium", "medium", "high"],
+  "productionFits": ["medium", "high", "high", "high"],
+  "randomness": [
+    "初始速度和方向",
+    "障碍布局",
+    "材质参数",
+    "道具或事件触发节奏"
+  ]
+}
