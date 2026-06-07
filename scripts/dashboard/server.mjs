@@ -9,7 +9,7 @@ import { handleStatic } from "./static-files.mjs";
 import { handleTaskApi } from "./tasks.mjs";
 import { handleVideoConfigApi, handleVideoDeleteApi, handleVideoFeedbackApi } from "./videos.mjs";
 
-const port = Number(process.env.PORT ?? getArgValue("port", "5177"));
+const port = Number(process.env.PORT ?? getArgValue("port", "5120"));
 
 async function handleApi(req, res, pathname) {
   if (req.method === "GET" && pathname === "/api/state") {
